@@ -1,0 +1,100 @@
+﻿@model Taller1.Models.Pokemon
+
+@functions {
+    public string TipoColor(string tipo)
+    {
+        switch (tipo.ToLower())
+        {
+            case "normal": return "#A8A77A";
+            case "fire": return "#EE8130";
+            case "water": return "#6390F0";
+            case "electric": return "#F7D02C";
+            case "grass": return "#7AC74C";
+            case "ice": return "#96D9D6";
+            case "fighting": return "#C22E28";
+            case "poison": return "#A33EA1";
+            case "ground": return "#E2BF65";
+            case "flying": return "#A98FF3";
+            case "psychic": return "#F95587";
+            case "bug": return "#A6B91A";
+            case "rock": return "#B6A136";
+            case "ghost": return "#735797";
+            case "dragon": return "#6F35FC";
+            case "dark": return "#705746";
+            case "steel": return "#B7B7CE";
+            case "fairy": return "#D685AD";
+            default: return "#777777";
+        }
+    }
+
+ 
+    public string TipoPrincipalColor()
+    {
+        if (Model.Types != null && Model.Types.Count > 0)
+        {
+            return TipoColor(Model.Types[0].Type.Name);
+        }
+        return "#777777";
+    }
+}
+
+<div class="container mt-5">
+    <div class="card mx-auto shadow-lg"
+         style="width: 30rem; border-radius:15px;
+                background: linear-gradient(135deg, @TipoPrincipalColor(), #f8f9fa);
+                color:#343a40;">
+
+
+        <img src="@Model.Sprites.Front_default"
+             class="card-img-top mx-auto mt-3 bg-light p-3"
+             alt="@Model.Name"
+             style="width: 200px; height: 200px; object-fit:contain; border-radius:10px;" />
+
+        <div class="card-body text-center">
+            <h2 class="card-title text-capitalize" style="color:white; font-weight:bold; font-size:2rem;">@Model.Name</h2>
+
+            <p><strong>ID:</strong> @Model.Id</p>
+            <p><strong>Altura:</strong> @Model.Height</p>
+            <p><strong>Peso:</strong> @Model.Weight</p>
+
+
+            <h5 class="mt-3" style="color:white; font-weight:bold;">Sprites</h5>
+            <div class="d-flex flex-wrap justify-content-center gap-3 mt-2">
+                <img src="@Model.Sprites.Front_default" alt="Front" style="width:96px; height:96px; object-fit:contain;" />
+                <img src="@Model.Sprites.Back_default" alt="Back" style="width:96px; height:96px; object-fit:contain;" />
+                <img src="@Model.Sprites.Front_shiny" alt="Front Shiny" style="width:96px; height:96px; object-fit:contain;" />
+                <img src="@Model.Sprites.Back_shiny" alt="Back Shiny" style="width:96px; height:96px; object-fit:contain;" />
+            </div>
+
+
+            <h5 class="mt-4" style="color:white; font-weight:bold;">Tipos</h5>
+            <div class="d-flex flex-wrap justify-content-center gap-2 mt-2">
+                @foreach (var type in Model.Types)
+                {
+                    <span class="badge text-capitalize"
+                          style="background-color:@TipoColor(type.Type.Name); color:white; font-weight:bold; padding:0.5rem 1rem; border-radius:12px;">
+                        @type.Type.Name
+                    </span>
+                }
+            </div>
+
+
+            <h5 class="mt-4" style="color:white; font-weight:bold;">Habilidades</h5>
+            <ul class="list-group list-group-flush mb-3">
+                @foreach (var ability in Model.Abilities)
+                {
+                    <li class="list-group-item text-capitalize" style="background-color:rgba(255,255,255,0.2); border:none; margin-bottom:5px; color:white; font-weight:bold;">
+                        @ability.Ability.Name
+                    </li>
+                }
+            </ul>
+
+
+            <a asp-action="Index"
+               class="btn"
+               style="background-color:white; color:@TipoPrincipalColor(); font-weight:bold; padding:10px 20px; border-radius:10px; text-decoration:none;">
+                Volver
+            </a>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,80 @@
+﻿@model List<Taller1.Models.Pokemon>
+
+@{
+    var tipoColor = new Dictionary<string, string>
+    {
+        {"fire", "#f08030"},
+        {"water", "#6890f0"},
+        {"grass", "#78c850"},
+        {"electric", "#f8d030"},
+        {"ice", "#98d8d8"},
+        {"fighting", "#c03028"},
+        {"poison", "#a040a0"},
+        {"ground", "#e0c068"},
+        {"flying", "#a890f0"},
+        {"psychic", "#f85888"},
+        {"bug", "#a8b820"},
+        {"rock", "#b8a038"},
+        {"ghost", "#705898"},
+        {"dragon", "#7038f8"},
+        {"dark", "#705848"},
+        {"steel", "#b8b8d0"},
+        {"fairy", "#f0b6bc"},
+    };
+}
+
+<div class="container text-center my-5">
+    <h1 class="mb-5" style="color:#6f42c1; font-weight:bold; font-size:3rem;">Pokédex</h1>
+
+    <div class="d-flex flex-wrap justify-content-center gap-4">
+        @foreach (var pokemon in Model)
+        {
+            var color = "#6f42c1";
+            if (pokemon.Types != null && pokemon.Types.Any() && tipoColor.ContainsKey(pokemon.Types.First().Type.Name))
+            {
+                color = tipoColor[pokemon.Types.First().Type.Name];
+            }
+
+            <div class="card text-center shadow-lg"
+                 style="width: 18rem; border-radius:15px; background: linear-gradient(135deg, #f8f9fa, #e9ecef); border-top: 5px solid @color; transition: transform 0.2s;">
+
+                <img src="@pokemon.Sprites.Front_default"
+                     class="card-img-top mx-auto mt-3"
+                     alt="@pokemon.Name"
+                     style="width: 150px; height: 150px; object-fit:contain;" />
+
+                <div class="card-body">
+                    <h5 class="card-title" style="color:#343a40; font-weight:bold; font-size:1.5rem;">@pokemon.Name</h5>
+                    <div class="mb-3">
+                        @if (pokemon.Types != null)
+                        {
+                            @foreach (var tipo in pokemon.Types)
+                            {
+                                var tipoName = tipo.Type.Name;
+                                var tipoBg = tipoColor.ContainsKey(tipoName) ? tipoColor[tipoName] : "#6f42c1";
+                                <span style="background-color:@tipoBg; color:white; font-weight:bold; padding:5px 10px; border-radius:10px; margin:2px; display:inline-block;">@tipoName</span>
+                            }
+                        }
+                    </div>
+                    <a asp-controller="Home"
+                       asp-action="Details"
+                       asp-route-name="@pokemon.Name"
+                       class="btn"
+                       style="background-color:@color; color:white; font-weight:bold; padding:10px 20px; border-radius:10px; text-decoration:none; transition: background-color 0.2s;">
+                        Ver Detalles
+                    </a>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<style>
+    .card:hover {
+        transform: translateY(-10px);
+    }
+
+    .btn:hover {
+        filter: brightness(1.1);
+    }
+</style>
